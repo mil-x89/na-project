@@ -1,5 +1,13 @@
 # gialos
 
+## ▶️ [Try the app in your browser](https://mil-x89.github.io/na-project/)
+
+**<https://mil-x89.github.io/na-project/>**: nothing to install. Open the link
+on a computer or phone and the app starts right away (the first load can take a
+few seconds).
+
+---
+
 **Team**: Ομάδα Χρηστών 50
 - Πάρης Σαλονικιός, ΑΜ: 3230179
 - Μιλτιάδης Ξεζωνάκης, ΑΜ: 3230145
@@ -137,6 +145,9 @@ the recommendation.
 
 ## How to install
 
+*Only needed to run the app on your own computer. To just try it, use the
+[browser link](https://mil-x89.github.io/na-project/) instead.*
+
 You need **Python 3.10 or newer** ([python.org](https://www.python.org/downloads/)).
 
 1. Download the project (clone the repository or download it as a ZIP and unzip
@@ -159,7 +170,10 @@ You need **Python 3.10 or newer** ([python.org](https://www.python.org/downloads
 
 ## How to run
 
-With the virtual environment activated (step 3 above), run:
+**Easiest:** open <https://mil-x89.github.io/na-project/> in your browser. You
+don't need to install anything.
+
+**On your computer:** with the virtual environment activated (step 3 above), run:
 
 ```
 flet run main.py
