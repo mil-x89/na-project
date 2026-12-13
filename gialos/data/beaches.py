@@ -4,9 +4,25 @@ NOTE: coordinates are APPROXIMATE. All except Trypiti come from the beach's
 OpenStreetMap feature (natural=beach, © OpenStreetMap contributors, ODbL),
 rounded to 4 decimals; Trypiti is not tagged in OSM and is hand-placed.
 They are used to place map pins and to work out which way each beach faces.
+
+The practical info (`Facilities`: parking, shade, sunbeds, beach bar, road,
+crowds) is added in V2 after reviewer feedback. It is SIMULATED, based on
+general descriptions of each beach, and should be checked before real use.
 """
 
 from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Facilities:
+    """Practical info shown in the "Good to know" card (simulated, see module note)."""
+
+    parking: str      # "easy" | "limited" | "none"
+    shade: str        # "trees" | "some" | "none"
+    sunbeds: bool     # sunbeds and umbrellas to rent
+    beach_bar: bool   # beach bar / canteen on the beach
+    road: str         # "paved" | "dirt"
+    crowds: str       # "busy" | "moderate" | "quiet" (typical summer day)
 
 
 @dataclass(frozen=True)
@@ -18,6 +34,7 @@ class Beach:
     beach_type: str               # "sand" | "pebbles" | "mixed" | "marble"
     setting: str                  # "organized" | "quiet"
     description: dict[str, str]   # {"en": ..., "el": ...}
+    facilities: Facilities
 
 
 BEACHES: list[Beach] = [
@@ -33,6 +50,7 @@ BEACHES: list[Beach] = [
             "el": "Μεγάλος κόλπος με ψιλή χρυσή άμμο στην ανατολική ακτή, κάτω από "
             "το Υψάριο. Ρηχά νερά, beach bar και ταβέρνες.",
         },
+        facilities=Facilities(parking="easy", shade="some", sunbeds=True, beach_bar=True, road="paved", crowds="busy"),
     ),
     Beach(
         id="paradise",
@@ -46,6 +64,7 @@ BEACHES: list[Beach] = [
             "el": "Αμμουδερός όρμος στα νοτιοανατολικά, με πεύκα, τιρκουάζ νερά "
             "και ένα νησάκι απέναντι.",
         },
+        facilities=Facilities(parking="limited", shade="trees", sunbeds=False, beach_bar=True, road="paved", crowds="moderate"),
     ),
     Beach(
         id="aliki",
@@ -59,6 +78,7 @@ BEACHES: list[Beach] = [
             "el": "Δύο μικροί κόλποι σε χερσόνησο με αρχαίο λατομείο μαρμάρου και "
             "ερείπια αρχαίου οικισμού. Πολύ καθαρά νερά.",
         },
+        facilities=Facilities(parking="limited", shade="some", sunbeds=False, beach_bar=True, road="paved", crowds="moderate"),
     ),
     Beach(
         id="saliara",
@@ -72,6 +92,7 @@ BEACHES: list[Beach] = [
             "el": "Λευκό μαρμάρινο βότσαλο και μαρμαρόσκονη από τα κοντινά λατομεία "
             "κάνουν το νερό έντονα τιρκουάζ.",
         },
+        facilities=Facilities(parking="limited", shade="none", sunbeds=True, beach_bar=True, road="dirt", crowds="busy"),
     ),
     Beach(
         id="makryammos",
@@ -85,6 +106,7 @@ BEACHES: list[Beach] = [
             "el": "Αμμουδερός κόλπος μέσα σε πευκοδάσος, λίγο ανατολικά του Λιμένα, "
             "με πλήρεις παροχές.",
         },
+        facilities=Facilities(parking="easy", shade="trees", sunbeds=True, beach_bar=True, road="paved", crowds="busy"),
     ),
     Beach(
         id="psili_ammos",
@@ -98,6 +120,7 @@ BEACHES: list[Beach] = [
             "el": "Όπως λέει και το όνομά της, ψιλή, απαλή άμμος. Δημοφιλής "
             "οργανωμένη παραλία στη νότια ακτή, με ρηχά νερά.",
         },
+        facilities=Facilities(parking="easy", shade="none", sunbeds=True, beach_bar=True, road="paved", crowds="busy"),
     ),
     Beach(
         id="glyfada",
@@ -111,6 +134,7 @@ BEACHES: list[Beach] = [
             "el": "Προστατευμένος κόλπος δυτικά του Λιμένα με άμμο και ψιλό "
             "βότσαλο, ανάμεσα σε πεύκα.",
         },
+        facilities=Facilities(parking="easy", shade="trees", sunbeds=True, beach_bar=True, road="paved", crowds="moderate"),
     ),
     Beach(
         id="pachys",
@@ -124,6 +148,7 @@ BEACHES: list[Beach] = [
             "el": "Μεγάλη αμμουδιά στη βορειοδυτική ακτή, με πεύκα που φτάνουν "
             "σχεδόν ως το νερό.",
         },
+        facilities=Facilities(parking="easy", shade="trees", sunbeds=False, beach_bar=False, road="paved", crowds="quiet"),
     ),
     Beach(
         id="trypiti",
@@ -137,6 +162,7 @@ BEACHES: list[Beach] = [
             "el": "Πλατιά αμμουδιά στη νότια ακτή με βραχώδεις σχηματισμούς και "
             "θαλάσσιες σπηλιές στις άκρες της.",
         },
+        facilities=Facilities(parking="easy", shade="none", sunbeds=True, beach_bar=True, road="paved", crowds="busy"),
     ),
     Beach(
         id="livadi",
@@ -150,10 +176,14 @@ BEACHES: list[Beach] = [
             "el": "Ήσυχος αμμουδερός όρμος στα νότια, με καθαρά, ήρεμα νερά. Η "
             "πρόσβαση γίνεται από χωματόδρομο.",
         },
+        facilities=Facilities(parking="none", shade="some", sunbeds=False, beach_bar=False, road="dirt", crowds="quiet"),
     ),
 ]
 
 BEACHES_BY_ID: dict[str, Beach] = {b.id: b for b in BEACHES}
+
+# Most visited beaches, shown on the welcome screen (most popular first).
+POPULAR: tuple[str, ...] = ("golden_beach", "saliara", "paradise", "makryammos", "aliki")
 
 
 def get_beach(beach_id: str) -> Beach:

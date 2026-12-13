@@ -32,6 +32,9 @@ OPTIONS = {
     ("vibe", "quiet"): ft.Icons.SPA,
     ("vibe", "organized"): ft.Icons.DECK,
     ("vibe", "any"): ft.Icons.SHUFFLE,
+    ("beach_bar", "yes"): ft.Icons.LOCAL_BAR,
+    ("beach_bar", "no"): ft.Icons.PARK,
+    ("beach_bar", "any"): ft.Icons.SHUFFLE,
     ("wind_tolerance", "low"): ft.Icons.WATER,
     ("wind_tolerance", "medium"): ft.Icons.AIR,
     ("wind_tolerance", "high"): ft.Icons.KITESURFING,
@@ -42,8 +45,21 @@ REASONS = {
     "pebbles": ft.Icons.GRAIN,
     "quiet": ft.Icons.SPA,
     "organized": ft.Icons.DECK,
+    "beach_bar": ft.Icons.LOCAL_BAR,
+    "no_beach_bar": ft.Icons.PARK,
     "low_wind": ft.Icons.WATER,
     "wind_ok": ft.Icons.AIR,
     "clear_water": ft.Icons.WATER_DROP,
     "best_overall": ft.Icons.STAR,
+}
+
+
+# "Good to know" card (beach facilities, V2)
+FACILITIES = {
+    "parking": ft.Icons.LOCAL_PARKING,
+    "shade": ft.Icons.PARK,
+    "sunbeds": ft.Icons.BEACH_ACCESS,
+    "bar": ft.Icons.LOCAL_BAR,
+    "road": ft.Icons.ADD_ROAD,
+    "crowds": ft.Icons.GROUPS,
 }

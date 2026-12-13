@@ -1,4 +1,8 @@
-"""Screen 2: the single recommended beach (the result of the onboarding questions)."""
+"""Screen 2: the result of the onboarding questions.
+
+The top match (photo, why it fits, conditions) and, since V2 (reviewer
+feedback), 2 alternative beaches below it.
+"""
 
 from typing import TYPE_CHECKING
 
@@ -6,6 +10,7 @@ import flet as ft
 
 from gialos import theme
 from gialos.components import icons
+from gialos.components.beach_row import build_beach_row
 from gialos.components.buttons import bottom_bar, primary_button, secondary_button
 from gialos.components.hero import build_hero
 from gialos.components.info_note import build_info_note
@@ -35,7 +40,7 @@ def _reason_chip(icon: ft.IconData, text: str) -> ft.Container:
 
 def build(app: "GialosApp") -> ft.Control:
     state = app.state
-    rec = app.recommendation()
+    rec, *alternatives = app.recommendations()
     beach = get_beach(rec.beach_id)
     day_index = state.preferences.day_index
     day = get_forecast(beach.id)[day_index]
@@ -43,7 +48,9 @@ def build(app: "GialosApp") -> ft.Control:
 
     hero = ft.Container(
         content=build_hero(state, beach, theme.HERO_HEIGHT, badge=state.t("top_match"),
-                           on_click=lambda: app.open_beach(beach.id)),
+                           on_click=lambda: app.open_beach(beach.id),
+                           on_favourite=lambda: app.toggle_favourite(beach.id),
+                           favourite=app.is_favourite(beach.id)),
         border_radius=theme.RADIUS,
         shadow=ft.BoxShadow(blur_radius=40, spread_radius=-8, color=theme.GLOW, offset=ft.Offset(0, 16)),
         scale=0.85 if state.reveal_pending else 1,
@@ -93,6 +100,10 @@ def build(app: "GialosApp") -> ft.Control:
             ft.Container(height=theme.S2),
             ft.Text(state.t("conditions_title", day=day_word), style=theme.TITLE),
             conditions_grid(state, day),
+            ft.Container(height=theme.S2),
+            ft.Text(state.t("alternatives_title"), style=theme.TITLE),
+            ft.Text(state.t("alternatives_hint"), style=theme.CAPTION),
+            *[build_beach_row(app, alt.beach_id, label=state.t("alt_match")) for alt in alternatives],
             ft.Container(height=theme.S2),
             build_info_note(ft.Icons.AUTO_AWESOME, state.t("recommender_note_title"), state.t("recommender_note")),
             ft.Text(state.t("mock_data_note"), style=theme.CAPTION, text_align=ft.TextAlign.CENTER),

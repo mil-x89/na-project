@@ -18,11 +18,11 @@ STRINGS: dict[str, dict[str, str]] = {
         # Welcome
         "welcome_eyebrow": "Thassos beach finder",
         "welcome_title": "Find your perfect beach on Thassos",
-        "welcome_body": "Answer 4 quick questions. We'll match you with one beach "
+        "welcome_body": "Answer 5 quick questions. We'll suggest your top 3 beaches "
         "using the water clarity and wind forecast.",
         "welcome_point_1": "Water clarity forecast for the next 3 days",
         "welcome_point_2": "Wind and weather for every beach",
-        "welcome_point_3": "One clear pick, explained",
+        "welcome_point_3": "Your top pick plus 2 alternatives, explained",
         "get_started": "Get started",
         # Questions
         "step_counter": "Question {n} of {total}",
@@ -80,8 +80,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "recommender_note_title": "How the recommendation will work",
         "recommender_note": "The recommender will score every beach by combining "
         "your answers with the forecast for the day you chose (content-based "
-        "scoring, later learning from your feedback). Mockup: the pick comes from "
-        "a fixed lookup.",
+        "scoring, later learning from your feedback). Mockup: the ranking uses a "
+        "few fixed rules.",
         "day_lower_today": "today",
         "day_lower_tomorrow": "tomorrow",
         "day_lower_day_after": "in 2 days",
@@ -111,6 +111,47 @@ STRINGS: dict[str, dict[str, str]] = {
         "each beach for the next 3 days from wind speed and direction, waves, "
         "rainfall and historical/satellite water-quality data. Weather and wind "
         "will come from a weather forecast source.",
+        # V2 (reviewer feedback)
+        "nav_beaches": "Beaches",
+        "q_beach_bar": "Want a beach bar?",
+        "opt_beach_bar_yes": "Yes, please",
+        "opt_beach_bar_no": "No, I prefer without",
+        "opt_beach_bar_any": "Doesn't matter",
+        "desc_beach_bar_yes": "Drinks and snacks by the sea",
+        "desc_beach_bar_no": "Just nature and the sea",
+        "desc_beach_bar_any": "No preference",
+        "reason_beach_bar": "Beach bar",
+        "reason_no_beach_bar": "No beach bar",
+        "popular_title": "Popular on Thassos",
+        "alternatives_title": "Other good options",
+        "alternatives_hint": "Also a good fit for your answers. Tap one to see its forecast.",
+        "alt_match": "Alternative",
+        "directions": "Directions",
+        "directions_hint": "Opens Google Maps",
+        "favourite_add": "Add to favourites",
+        "favourite_remove": "Remove from favourites",
+        "good_to_know": "Good to know",
+        "fac_parking_easy": "Easy parking",
+        "fac_parking_limited": "Limited parking",
+        "fac_parking_none": "No parking nearby",
+        "fac_shade_trees": "Natural shade from trees",
+        "fac_shade_some": "A little shade",
+        "fac_shade_none": "No shade, bring an umbrella",
+        "fac_sunbeds_yes": "Sunbeds & umbrellas to rent",
+        "fac_sunbeds_no": "No sunbeds, bring your own",
+        "fac_bar_yes": "Beach bar",
+        "fac_bar_no": "No beach bar",
+        "fac_road_paved": "Paved road all the way",
+        "fac_road_dirt": "Dirt road at the end",
+        "fac_crowds_busy": "Usually busy",
+        "fac_crowds_moderate": "Moderately busy",
+        "fac_crowds_quiet": "Usually quiet",
+        "all_title": "Beaches of Thassos",
+        "all_hint": "Water clarity and wind {day}. Tap a beach for its 3-day forecast.",
+        "filter_all": "All",
+        "filter_favourites": "Favourites ({n})",
+        "no_favourites": "No favourites yet. Tap the heart on a beach to save it.",
+        "favourites_note": "Favourites are kept while the app is open.",
         # Beach types and settings
         "type_sand": "Sandy beach",
         "type_pebbles": "Pebble beach",
@@ -145,11 +186,11 @@ STRINGS: dict[str, dict[str, str]] = {
         # Welcome
         "welcome_eyebrow": "Παραλίες της Θάσου",
         "welcome_title": "Βρες την ιδανική σου παραλία στη Θάσο",
-        "welcome_body": "Απάντησε σε 4 γρήγορες ερωτήσεις. Θα σου προτείνουμε μία "
-        "παραλία με βάση την πρόγνωση για τη διαύγεια του νερού και τον αέρα.",
+        "welcome_body": "Απάντησε σε 5 γρήγορες ερωτήσεις. Θα σου προτείνουμε τις 3 "
+        "καλύτερες παραλίες με βάση την πρόγνωση για τη διαύγεια του νερού και τον αέρα.",
         "welcome_point_1": "Πρόγνωση διαύγειας νερού για τις επόμενες 3 μέρες",
         "welcome_point_2": "Άνεμος και καιρός για κάθε παραλία",
-        "welcome_point_3": "Μία ξεκάθαρη πρόταση, με εξήγηση",
+        "welcome_point_3": "Η κορυφαία επιλογή και 2 εναλλακτικές, με εξήγηση",
         "get_started": "Ας ξεκινήσουμε",
         # Questions
         "step_counter": "Ερώτηση {n} από {total}",
@@ -209,7 +250,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "recommender_note": "Το σύστημα συστάσεων θα βαθμολογεί κάθε παραλία "
         "συνδυάζοντας τις απαντήσεις σου με την πρόγνωση για τη μέρα που διάλεξες "
         "(βαθμολόγηση βάσει περιεχομένου και, αργότερα, μάθηση από τα σχόλιά σου). "
-        "Πρωτότυπο: η πρόταση προκύπτει από σταθερό πίνακα.",
+        "Πρωτότυπο: η κατάταξη προκύπτει από λίγους σταθερούς κανόνες.",
         "day_lower_today": "σήμερα",
         "day_lower_tomorrow": "αύριο",
         "day_lower_day_after": "μεθαύριο",
@@ -241,6 +282,47 @@ STRINGS: dict[str, dict[str, str]] = {
         "την κατεύθυνση του ανέμου, τα κύματα, τη βροχόπτωση και ιστορικά/"
         "δορυφορικά δεδομένα ποιότητας νερού. Ο καιρός και ο άνεμος θα "
         "προέρχονται από πηγή μετεωρολογικών προγνώσεων.",
+        # V2 (reviewer feedback)
+        "nav_beaches": "Παραλίες",
+        "q_beach_bar": "Θέλεις beach bar;",
+        "opt_beach_bar_yes": "Ναι, οπωσδήποτε",
+        "opt_beach_bar_no": "Όχι, προτιμώ χωρίς",
+        "opt_beach_bar_any": "Δεν με πειράζει",
+        "desc_beach_bar_yes": "Ποτά και σνακ δίπλα στη θάλασσα",
+        "desc_beach_bar_no": "Μόνο φύση και θάλασσα",
+        "desc_beach_bar_any": "Δεν έχω προτίμηση",
+        "reason_beach_bar": "Beach bar",
+        "reason_no_beach_bar": "Χωρίς beach bar",
+        "popular_title": "Δημοφιλείς στη Θάσο",
+        "alternatives_title": "Άλλες καλές επιλογές",
+        "alternatives_hint": "Ταιριάζουν κι αυτές με τις απαντήσεις σου. Πάτησε μία για να δεις την πρόγνωση.",
+        "alt_match": "Εναλλακτική",
+        "directions": "Οδηγίες",
+        "directions_hint": "Ανοίγει τους Χάρτες Google",
+        "favourite_add": "Προσθήκη στα αγαπημένα",
+        "favourite_remove": "Αφαίρεση από τα αγαπημένα",
+        "good_to_know": "Χρήσιμες πληροφορίες",
+        "fac_parking_easy": "Εύκολο πάρκινγκ",
+        "fac_parking_limited": "Λίγες θέσεις πάρκινγκ",
+        "fac_parking_none": "Χωρίς πάρκινγκ κοντά",
+        "fac_shade_trees": "Φυσική σκιά από δέντρα",
+        "fac_shade_some": "Λίγη σκιά",
+        "fac_shade_none": "Χωρίς σκιά, φέρε ομπρέλα",
+        "fac_sunbeds_yes": "Ξαπλώστρες και ομπρέλες",
+        "fac_sunbeds_no": "Χωρίς ξαπλώστρες, φέρε δικά σου",
+        "fac_bar_yes": "Beach bar",
+        "fac_bar_no": "Χωρίς beach bar",
+        "fac_road_paved": "Άσφαλτος μέχρι την παραλία",
+        "fac_road_dirt": "Χωματόδρομος στο τέλος",
+        "fac_crowds_busy": "Συνήθως πολύς κόσμος",
+        "fac_crowds_moderate": "Μέτρια κίνηση",
+        "fac_crowds_quiet": "Συνήθως λίγος κόσμος",
+        "all_title": "Παραλίες της Θάσου",
+        "all_hint": "Διαύγεια νερού και άνεμος {day}. Πάτησε μια παραλία για την πρόγνωση 3 ημερών.",
+        "filter_all": "Όλες",
+        "filter_favourites": "Αγαπημένες ({n})",
+        "no_favourites": "Δεν έχεις αγαπημένες ακόμα. Πάτησε την καρδιά σε μια παραλία για να την αποθηκεύσεις.",
+        "favourites_note": "Οι αγαπημένες κρατιούνται όσο η εφαρμογή είναι ανοιχτή.",
         # Beach types and settings
         "type_sand": "Αμμουδιά",
         "type_pebbles": "Βοτσαλωτή παραλία",

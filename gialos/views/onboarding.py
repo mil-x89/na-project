@@ -8,7 +8,8 @@ from gialos import theme
 from gialos.components import icons
 from gialos.components.buttons import bottom_bar, primary_button
 from gialos.components.option_tile import build_option_tile
-from gialos.images import beach_image_src
+from gialos.data.beaches import POPULAR, get_beach
+from gialos.images import beach_image_src, has_photo
 
 if TYPE_CHECKING:
     from gialos.app import GialosApp
@@ -19,10 +20,50 @@ QUESTIONS = (
     ("day", ("today", "tomorrow", "day_after")),
     ("surface", ("sand", "pebbles", "any")),
     ("vibe", ("quiet", "organized", "any")),
+    ("beach_bar", ("yes", "no", "any")),   # V2 (reviewer feedback)
     ("wind_tolerance", ("low", "medium", "high")),
 )
 
 WELCOME_BEACH = "golden_beach"   # image on the welcome screen
+POPULAR_SHOWN = 3                  # popular beaches on the welcome screen (V2)
+POPULAR_IMAGE_HEIGHT = 88
+
+
+def _popular_card(app: "GialosApp", beach_id: str) -> ft.Container:
+    """Small photo card of a popular beach; tap to open its detail."""
+    beach = get_beach(beach_id)
+    return ft.Container(
+        content=ft.Column(
+            [
+                ft.Container(
+                    content=ft.Image(src=beach_image_src(beach_id), fit=ft.BoxFit.COVER),
+                    height=POPULAR_IMAGE_HEIGHT,
+                    border_radius=theme.RADIUS_SMALL,
+                    clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
+                ),
+                ft.Text(beach.name[app.state.language], style=theme.LABEL, color=theme.INK,
+                        max_lines=2, text_align=ft.TextAlign.CENTER),
+            ],
+            spacing=theme.S1,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+        ),
+        expand=True,
+        ink=True,
+        border_radius=theme.RADIUS_SMALL,
+        on_click=lambda _: app.open_beach(beach_id),
+    )
+
+
+def _popular(app: "GialosApp") -> list[ft.Control]:
+    beaches = [b for b in POPULAR if has_photo(b)][:POPULAR_SHOWN]
+    if not beaches:
+        return []
+    return [
+        ft.Container(height=theme.S2),
+        ft.Text(app.state.t("popular_title"), style=theme.TITLE),
+        ft.Row([_popular_card(app, b) for b in beaches], spacing=12,
+               vertical_alignment=ft.CrossAxisAlignment.START),
+    ]
 
 
 def _welcome(app: "GialosApp") -> ft.Control:
@@ -64,6 +105,7 @@ def _welcome(app: "GialosApp") -> ft.Control:
                 )
                 for icon, key in points
             ],
+            *_popular(app),
         ],
         spacing=theme.S3,
         padding=ft.Padding.only(left=theme.S4, right=theme.S4, top=theme.S2, bottom=theme.S4),

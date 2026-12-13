@@ -1,10 +1,13 @@
 # Only what is needed to run the mockup (desktop, Codespaces, website) is kept:
-#   main.py, gialos/, assets/, requirements.txt, README.md,
+#   main.py, gialos/, assets/, requirements.txt, README.md, REPORT.md,
 #   .devcontainer/ (Codespaces) and .github/ (website build)
 
 # Project notes for the AI assistant
 CLAUDE.md
 .claude/
+
+# Reviewer replies (source material for REPORT.md)
+screenshots/
 
 # Asset generator scripts (the generated images are already in assets/)
 scripts/

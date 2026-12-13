@@ -4,13 +4,18 @@
 - Πάρης Σαλονικιός, ΑΜ: 3230179
 - Μιλτιάδης Ξεζωνάκης, ΑΜ: 3230145
 
-**gialos** (Greek for *seashore*) is a mobile app that recommends a beach on the
+**gialos** (Greek for *seashore*) is a mobile app that recommends beaches on the
 island of Thassos, Greece, and forecasts **how clear the water will be** at each
 beach over the next three days, together with the wind and the weather.
 
 This is an **interactive prototype**: every screen can be tapped through like a
 real app, and the app itself explains what its two intelligent features will do.
-All data in the prototype (forecasts and recommendations) is simulated.
+All data in the prototype (forecasts, recommendations and beach information) is
+simulated.
+
+This is **version 2 (V2)** of the prototype, updated after the review by other
+teams. What they said and what we changed is documented in
+[REPORT.md](REPORT.md).
 
 ---
 
@@ -24,21 +29,27 @@ wind and the temperature, but not **what the water will look like** at a
 specific beach, or **which beach suits you** on the day you are going.
 
 ### How it works
-1. **Welcome**: a short introduction to the app.
-2. **Four quick questions**, one per screen:
+1. **Welcome**: a short introduction to the app and the **most popular beaches**
+   of Thassos, which can be opened right away.
+2. **Five quick questions**, one per screen:
    - *When are you going?* today / tomorrow / in 2 days
    - *Sand or pebbles?* sand / pebbles / either
    - *What kind of beach?* quiet / organized / either
+   - *Want a beach bar?* yes / no / doesn't matter
    - *How do you feel about wind?* calm only / a breeze is fine / wind is fine
 3. **Finding your beach**: your answers are matched with the forecast for every
    beach.
-4. **Your beach**: one clear recommendation, the *top match*. It shows a photo,
-   **why it's your match** (e.g. *Sandy beach · Low wind · Very clear water*),
-   and the conditions for your day: water clarity, wind, weather and
-   temperature.
-5. **Beach details**: a description and a **3-day forecast**, with your chosen
-   day highlighted.
-6. **Map**: a map of Thassos with its real coastline and villages. Beach pins
+4. **Your beach**: the *top match* with a photo, **why it's your match** (e.g.
+   *Sandy beach · Low wind · Very clear water*) and the conditions for your day:
+   water clarity, wind, weather and temperature. Below it, **2 alternative
+   beaches** that also fit your answers.
+5. **Beach details**: a description, a **"Good to know"** card (parking, shade,
+   sunbeds and umbrellas, beach bar, road, how busy it gets), a **Directions**
+   button that opens Google Maps, a heart to save the beach to your
+   **favourites**, and the **3-day forecast** with your chosen day highlighted.
+6. **Beaches**: a list of all the beaches with their water clarity and wind for
+   your day, with a filter to show only your favourites.
+7. **Map**: a map of Thassos with its real coastline and villages. Beach pins
    are colored by the forecast water clarity and your match is highlighted. Tap
    a pin to open that beach.
 
@@ -51,14 +62,15 @@ from the top bar.
 
 ### 1. Beach recommendation
 
-**Goal:** turn a few simple answers into *one* beach the user will enjoy, and
-explain why.
+**Goal:** turn a few simple answers into the beaches the user will enjoy most
+(a top match and 2 alternatives), and explain why.
 
 **What it takes into account**
 - **The user's answers:** the day of the visit, sand or pebbles, quiet or
-  organized, and how much wind they accept.
+  organized, whether they want a beach bar, and how much wind they accept.
 - **What each beach is like:** its surface (sand, pebbles, marble pebbles or
-  mixed) and whether it is quiet or organized (sunbeds, beach bar).
+  mixed), whether it is quiet or organized (sunbeds), and whether it has a
+  beach bar.
 - **The forecast for the chosen day:** expected water clarity and wind at each
   beach (from Feature 2).
 
@@ -70,10 +82,13 @@ user's preferences:
 |---|---|
 | Surface matches | User wants sand → sandy beaches score higher |
 | Atmosphere matches | User wants quiet → quiet beaches score higher |
+| Beach bar matches | User wants a beach bar → beaches with one score higher |
 | Wind is acceptable | User wants calm water → windy beaches that day score lower |
 | Water is clear | Beaches with a high clarity forecast score higher |
 
-The beach with the highest score becomes the **top match**.
+The beach with the highest score becomes the **top match**, and the next two
+are shown as **alternatives**, so the user has a choice without searching the
+map one beach at a time.
 
 **How it explains itself.** The criteria the top match satisfies are shown as
 tags under **"Why it's your match"**, so the user sees *why* a beach was chosen,
@@ -114,8 +129,9 @@ next three days.
 Wind, waves and rain will come from a **weather forecast**. The system combines
 them with each beach's usual clarity to produce the 3-day forecast.
 
-**Where it appears:** in the 3-day forecast on each beach's page, as the pin
-colors on the map, and as one of the main criteria in the recommendation.
+**Where it appears:** in the 3-day forecast on each beach's page, in the
+beaches list, as the pin colors on the map, and as one of the main criteria in
+the recommendation.
 
 ---
 
@@ -154,3 +170,6 @@ needs an internet connection and takes a little longer, because the app window
 component is downloaded once; after that it starts right away and works offline.
 
 To stop it, close the window or press **Ctrl+C** in the terminal.
+
+The **Directions** button opens Google Maps in your browser, so it needs an
+internet connection.

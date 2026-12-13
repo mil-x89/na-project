@@ -31,6 +31,7 @@ LOGO_SUN_DARK = "#F2B441"   # logo: sun dot of the "i" (darker for contrast on l
 LOGO_SEA = "#2FB3C2"        # logo: sea in the mark
 WHITE = "#FFFFFF"
 WHITE_80 = "#CCFFFFFF"
+FAVOURITE = "#E0566B"      # heart (favourites, V2)
 
 SHADOW = "#1A0A4D68"        # soft shadow tinted with deep sea
 GLOW = "#400A6F8C"          # glow behind the top-match card

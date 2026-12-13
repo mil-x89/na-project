@@ -9,12 +9,13 @@ from gialos import i18n, state as st, theme
 from gialos.components.top_bar import build_top_bar
 from gialos.data.ranking import Recommendation, recommend
 from gialos.images import WINDOW_ICON
-from gialos.views import beach_detail, map_view, onboarding, recommended
+from gialos.views import all_beaches, beach_detail, map_view, onboarding, recommended
 
 # Screen -> view builder
 VIEWS = {
     st.ONBOARDING: onboarding.build,
     st.RECOMMENDED: recommended.build,
+    st.BEACHES: all_beaches.build,
     st.MAP: map_view.build,
     st.DETAIL: beach_detail.build,
 }
@@ -111,6 +112,11 @@ class GialosApp:
                     label=self.state.t("nav_recommended"),
                 ),
                 ft.NavigationBarDestination(
+                    icon=ft.Icons.FORMAT_LIST_BULLETED,
+                    selected_icon=ft.Icons.FORMAT_LIST_BULLETED,
+                    label=self.state.t("nav_beaches"),
+                ),
+                ft.NavigationBarDestination(
                     icon=ft.Icons.MAP_OUTLINED,
                     selected_icon=ft.Icons.MAP,
                     label=self.state.t("nav_map"),
@@ -136,9 +142,24 @@ class GialosApp:
         self.state.reveal_pending = False
 
     # --- Queries -----------------------------------------------------------
-    def recommendation(self) -> Recommendation:
+    def recommendations(self) -> tuple[Recommendation, ...]:
+        """Top 3 beaches for the current answers, best first."""
         p = self.state.preferences
-        return recommend(p.surface, p.vibe, p.wind_tolerance, p.day_index)
+        return recommend(p.surface, p.vibe, p.beach_bar, p.wind_tolerance, p.day_index)
+
+    def recommendation(self) -> Recommendation:
+        """The top match."""
+        return self.recommendations()[0]
+
+    def match_rank(self, beach_id: str) -> Optional[int]:
+        """0 = top match, 1-2 = alternatives, None = not recommended (or no quiz yet)."""
+        if not self.state.quiz_done:
+            return None
+        ids = [r.beach_id for r in self.recommendations()]
+        return ids.index(beach_id) if beach_id in ids else None
+
+    def is_favourite(self, beach_id: str) -> bool:
+        return beach_id in self.state.favourites
 
     # --- Actions -----------------------------------------------------------
     def toggle_language(self) -> None:
@@ -162,6 +183,7 @@ class GialosApp:
         self.render()
         await asyncio.sleep(MATCHING_SECONDS)
         self.state.matching = False
+        self.state.quiz_done = True
         self.state.reveal_pending = True
         self.select_tab(st.RECOMMENDED)
 
@@ -176,10 +198,24 @@ class GialosApp:
         self.render()
 
     def open_beach(self, beach_id: str) -> None:
+        if self.state.screen != st.DETAIL:
+            self.state.return_screen = self.state.screen
         self.state.selected_beach_id = beach_id
         self.state.screen = st.DETAIL
         self.render()
 
     def go_back(self) -> None:
-        self.state.screen = self.state.current_tab
+        self.state.screen = self.state.return_screen
+        self.render()
+
+    def toggle_favourite(self, beach_id: str) -> None:
+        favs = self.state.favourites
+        if beach_id in favs:
+            favs.remove(beach_id)
+        else:
+            favs.append(beach_id)
+        self.render()
+
+    def set_favourites_only(self, value: bool) -> None:
+        self.state.favourites_only = value
         self.render()

@@ -16,7 +16,10 @@ def build_hero(
     height: int,
     badge: Optional[str] = None,
     on_click: Optional[Callable[[], None]] = None,
+    on_favourite: Optional[Callable[[], None]] = None,
+    favourite: bool = False,
 ) -> ft.Container:
+    """`on_favourite` adds a heart button in the top-right corner (V2)."""
     layers: list[ft.Control] = [
         ft.Image(src=beach_image_src(beach.id), fit=ft.BoxFit.COVER),
         ft.Container(
@@ -59,6 +62,22 @@ def build_hero(
                 border_radius=16,
                 padding=ft.Padding.symmetric(horizontal=12, vertical=theme.S2),
                 left=theme.S3,
+                top=theme.S3,
+            )
+        )
+    if on_favourite:
+        layers.append(
+            ft.Container(
+                content=ft.IconButton(
+                    icon=ft.Icons.FAVORITE if favourite else ft.Icons.FAVORITE_BORDER,
+                    icon_color=theme.FAVOURITE if favourite else theme.INK,
+                    icon_size=22,
+                    tooltip=state.t("favourite_remove" if favourite else "favourite_add"),
+                    on_click=lambda _: on_favourite(),
+                ),
+                bgcolor=theme.WHITE,
+                shape=ft.BoxShape.CIRCLE,
+                right=theme.S3,
                 top=theme.S3,
             )
         )
